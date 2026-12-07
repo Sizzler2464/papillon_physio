@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papillon – Praxis für Ergo- & Physiotherapie | Rehasport & Funktionstraining</title>
+    <!-- Google Fonts: Playfair Display (elegant serif for brand) & Inter (clean sans-serif for UI/text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#FDF6F8',
+                            100: '#F9E8EE',
+                            200: '#F2CEDB',
+                            300: '#E5A4BC',
+                            400: '#D26E93',
+                            500: '#B8426D',
+                            600: '#962951',
+                            700: '#6D1D3A', // Primary Brand Burgundy
+                            800: '#58172E',
+                            900: '#471326',
+                        },
+                        cream: {
+                            50: '#FAF9F8',
+                            100: '#F7F5F4', // Warm Light Background
+                            200: '#EDE9E6',
+                            300: '#DFD8D3',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(109, 29, 58, 0.06)',
+                        'card': '0 4px 20px -2px rgba(24, 24, 27, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream-100 text-zinc-800 font-sans antialiased selection:bg-burgundy-700 selection:text-white">
+
+    <!-- Top Info Bar (Subtle Contact & Trust Strip) -->
+    <div class="bg-burgundy-900 text-burgundy-100 text-xs py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Reitzenhainer Straße 92, 04289 Leipzig-Stötteritz
+                </span>
+                <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Tel: 0341 – 860 955 70
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span>Alle gesetzlichen & privaten Krankenkassen</span>
+                <span class="text-burgundy-400">|</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-white transition-colors flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>                    Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+
+                <!-- Brand Logo: Papillon with refined Butterfly SVG -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center group-hover:bg-burgundy-700 transition-colors duration-300">
+                        <!-- Custom Elegant Butterfly SVG -->
+                        <svg class="w-7 h-7 text-burgundy-700 group-hover:text-white transition-colors duration-300" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 17.5C16.2 11.2 9.5 6.5 5.5 8.8C2.2 10.7 3.8 17.2 9.2 19.3C5.8 20.8 5.2 25.8 8.5 27.6C11.8 29.4 16.5 25.5 18 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 17.5C19.8 11.2 26.5 6.5 30.5 8.8C33.8 10.7 32.2 17.2 26.8 19.3C30.2 20.8 30.8 25.8 27.5 27.6C24.2 29.4 19.5 25.5 18 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 11V26" stroke="#C5A028" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M18 11C17 9 15.5 8 14.5 8M18 11C19 9 20.5 8 21.5 8" stroke="#C5A028" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-burgundy-700 leading-none">
+                            Papillon
+                        </span>
+                        <span class="block text-[11px] sm:text-xs font-medium tracking-wider uppercase text-zinc-500 mt-1">
+                            Praxis für Ergo- & Physiotherapie
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden xl:flex items-center space-x-1">
+                    <a href="#start" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:text-burgundy-700 hover:bg-burgundy-50/70 transition-colors">Startseite</a>
+                    <a href="#unterschiede" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:text-burgundy-700 hover:bg-burgundy-50/70 transition-colors">Ergotherapie</a>
+                    <a href="#unterschiede" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:text-burgundy-700 hover:bg-burgundy-50/70 transition-colors">Physiotherapie</a>
+                    <a href="#verordnung" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:text-burgundy-700 hover:bg-burgundy-50/70 transition-colors">Präventionskurse</a>
+                    <a href="#hero" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-burgundy-700 bg-burgundy-50 border border-burgundy-100">
+                        Rehasport & Funktionstraining
+                    </a>
+                    <a href="#kontakt" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-600 hover:text-burgundy-700 hover:bg-burgundy-50/70 transition-colors">Kontakt</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal('Allgemeine Terminanfrage')" class="hidden sm:inline-flex items-center gap-2 bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-medium px-5 py-2.5 rounded-xl shadow-sm hover:shadow transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Termin vereinbaren
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" aria-label="Menü öffnen" class="xl:hidden p-2.5 rounded-xl text-zinc-700 hover:bg-cream-100 border border-cream-200 focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-cream-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#hero" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Startseite</a>
+            <a href="#unterschiede" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Ergotherapie</a>
+            <a href="#unterschiede" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Physiotherapie</a>
+            <a href="#verordnung" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Präventionskurse</a>
+            <a href="#hero" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-burgundy-700 bg-burgundy-50">Rehasport & Funktionstraining</a>
+            <a href="#kurszeiten" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Kurszeiten</a>
+            <a href="#kontakt" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-zinc-600 hover:bg-cream-100">Kontakt</a>
+            <div class="pt-2">
+                <button onclick="openBookingModal('Allgemeine Terminanfrage')" class="w-full flex justify-center items-center gap-2 bg-burgundy-700 text-white text-sm font-medium px-5 py-3 rounded-xl">
+                    Termin vereinbaren
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION: Rehasport und Funktionstraining -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-white via-cream-50 to-cream-100 pt-10 pb-16 lg:py-20 border-b border-cream-200/80">
+        <!-- Decorative subtle background circle -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-burgundy-100/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-medium text-zinc-500 mb-6">
+                <a href="#" class="hover:text-burgundy-700 transition-colors">Startseite</a>
+                <span>/</span>
+                <span class="text-burgundy-700 font-semibold">Rehasport & Funktionstraining</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundy-50 border border-burgundy-200/70 text-burgundy-700 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-burgundy-700 animate-pulse"></span> Bewegungstherapie in Leipzig-Stötteritz
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-zinc-900 leading-[1.15]">
+                        Rehasport und <span class="text-burgundy-700">Funktionstraining</span> – gemeinsam zurück zu mehr Lebensqualität.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                        Gezielte Bewegung unter fachkundiger therapeutischer Anleitung: Wir stärken Ihre Muskulatur, verbessern Ihre Beweglichkeit und helfen Ihnen, Beschwerden nachhaltig zu lindern – in motivierender Atmosphäre und für jedes Alter geeignet.
+                    </p>
+
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-cream-200 text-xs sm:text-sm font-medium text-zinc-700 shadow-2xs">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                            100% Kassenanerkannt
+                        </span>
+                        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-cream-200 text-xs sm:text-sm font-medium text-zinc-700 shadow-2xs">
+                            <svg class="w-4 h-4 text-burgundy-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            Zertifizierte Therapeuten
+                        </span>
+                        <span class="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-cream-200 text-xs sm:text-sm font-medium text-zinc-700 shadow-2xs">
+                            <svg class="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Individuelle Betreuung
+                        </span>
+                    </div>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-3">
+                        <button onclick="openBookingModal('Platzanfrage Rehasport / Funktionstraining')" class="inline-flex justify-center items-center gap-2 bg-burgundy-700 hover:bg-burgundy-800 text-white font-medium px-6 py-3.5 rounded-xl shadow-soft transition-all cursor-pointer">
+                            Jetzt Platz anfragen
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                        <a href="#kurszeiten" class="inline-flex justify-center items-center gap-2 bg-white hover:bg-cream-100 text-zinc-800 font-medium px-6 py-3.5 rounded-xl border border-cream-300 transition-all">
+                            <svg class="w-4 h-4 text-burgundy-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Kurszeiten
+                            ansehen
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Modern Visual Practice Card (Replacing dated Pezziball photo) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-cream-200">
+                        <!-- Top Visual Graphic / Modern Practice Illustration -->
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-burgundy-700 via-burgundy-800 to-burgundy-900 p-6 sm:p-8 text-white mb-6">
+                            <!-- Abstract Therapeutic Waves & Butterfly Watermark -->
+                            <svg class="absolute right-0 bottom-0 w-48 h-48 text-white/5 pointer-events-none" viewBox="0 0 36 36" fill="currentColor">
+                                <path d="M18 17.5C16.2 11.2 9.5 6.5 5.5 8.8C2.2 10.7 3.8 17.2 9.2 19.3C5.8 20.8 5.2 25.8 8.5 27.6C11.8 29.4 16.5 25.5 18 20.5C19.5 25.5 24.2 29.4 27.5 27.6C30.8 25.8 30.2 20.8 26.8 19.3C32.2 17.2 33.8 10.7 30.5 8.8C26.5 6.5 19.8 11.2 18 17.5Z"/>
+                            </svg>
+
+                            <div class="relative z-10">
+                                <span class="inline-block text-xs uppercase tracking-widest text-gold-400 font-semibold mb-2">Ganzheitliches Konzept</span>
+                                <h2 class="font-serif text-2xl font-medium leading-snug mb-3">
+                                    Bewegung mit Freude & Sicherheit
+                                </h2>
+                                <p class="text-burgundy-100 text-sm leading-relaxed">
+                                    In kleinen Gruppen trainieren Sie mit modernen Kleingeräten, Gymnastikbällen und gezielten Mobilisationsübungen.
+                                </p>
+                            </div>
+
+                            <!-- Mini Feature Pills inside Hero Card -->
+                            <div class="relative z-10 grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-white/15">
+                                <div>
+                                    <span class="block text-xl font-serif font-semibold text-white">45 Min.</span>
+                                    <span class="text-xs text-burgundy-200">Effektive Kurseinheiten</span>
+                                </div>
+                                <div>
+                                    <span class="block text-xl font-serif font-semibold text-gold-400">0 € Eigenanteil</span>
+                                    <span class="text-xs text-burgundy-200">Mit ärztlicher Verordnung</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Quick Info inside Card -->
+                        <div class="flex items-center justify-between gap-4 bg-cream-50 rounded-2xl p-4 border border-cream-200/70">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-burgundy-100 text-burgundy-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-zinc-900">Verordnung vorhanden?</p>
+                                    <p class="text-xs text-zinc-500">Direkter Einstieg nach Genehmigung möglich</p>
+                                </div>
+                            </div>
+                            <a href="#verordnung" class="text-xs font-semibold text-burgundy-700 hover:text-burgundy-900 whitespace-nowrap underline underline-offset-4">
+                                So geht's →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TWO-COLUMN COMPARISON: Rehasport vs. Funktionstraining -->
+    <section id="unterschiede" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700">Unsere Trainingsformen</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-zinc-900 mt-2 mb-4">
+                    Was ist der Unterschied?
+                </h2>
+                <p class="text-zinc-600 text-base sm:text-lg">
+                    Beide Angebote werden ärztlich verordnet und in der Gruppe durchgeführt – setzen jedoch unterschiedliche Schwerpunkte für Ihre Gesundheit.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Card 1: Rehasport -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-card border border-cream-200 hover:border-burgundy-200 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-burgundy-50 text-burgundy-700 flex items-center justify-center border border-burgundy-100">
+                                <!-- Heartbeat / Endurance Icon -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-burgundy-50 text-burgundy-700">
+                                Ganzheitlich & Dynamisch
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-zinc-900 mb-3">
+                            Was ist Rehasport?
+                        </h3>
+                        <p class="text-zinc-600 leading-relaxed mb-6">
+                            Rehasport ist ein ärztlich verordnetes Bewegungstraining, das darauf abzielt, Ihre körperliche Belastbarkeit und Leistungsfähigkeit zu verbessern und langfristig stabil zu halten.
+                        </p>
+
+                        <div class="space-y-3 border-t border-cream-200 pt-6">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Zentrale Schwerpunkte</p>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy-100 text-burgundy-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Ausdauer & Kraft:</strong> Ganzkörperliche Stärkung im eigenen Tempo</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy-100 text-burgundy-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Koordination & Flexibilität:</strong> Mehr Sicherheit und Balance im Alltag</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-burgundy-100 text-burgundy-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Gruppendynamik:</strong> Gemeinsam aktiv bleiben und neue Motivation finden</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-cream-200 flex items-center justify-between">
+                        <span class="text-xs text-zinc-500">Verordnung Formular 56</span>
+                        <button onclick="openBookingModal('Beratung zu Rehasport')" class="text-sm font-semibold text-burgundy-700 hover:text-burgundy-900 inline-flex items-center gap-1 cursor-pointer">
+                            Platz anfragen <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Funktionstraining -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-card border border-cream-200 hover:border-burgundy-200 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-800 flex items-center justify-center border border-amber-200/70">
+                                <!-- Targeted Joint / Mobility Icon -->
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200/60">
+                                Gezielt & Gelenkschonend
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-zinc-900 mb-3">
+                            Was ist Funktionstraining?
+                        </h3>
+                        <p class="text-zinc-600 leading-relaxed mb-6">
+                            Funktionstraining ist ein therapeutisch angeleitetes Training, das speziell auf die Verbesserung von Gelenkfunktionen, Muskelkraft und Bewegungsabläufen ausgerichtet ist.
+                        </p>
+
+                        <div class="space-y-3 border-t border-cream-200 pt-6">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Zentrale Schwerpunkte</p>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Individuelle Gymnastik:</strong> Übungen passgenau auf Ihre Beschwerden abgestimmt</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Gelenk- & Wirbelsäulenschutz:</strong> Fehlhaltungen erkennen und gezielt entgegenwirken</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                                <span class="text-sm text-zinc-700"><strong>Schmerzlinderung:</strong> Langfristig Schmerzen reduzieren und Selbstständigkeit erhalten</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-cream-200 flex items-center justify-between">
+                        <span class="text-xs text-zinc-500">Verordnung Formular 56</span>
+                        <button onclick="openBookingModal('Beratung zu Funktionstraining')" class="text-sm font-semibold text-burgundy-700 hover:text-burgundy-900 inline-flex items-center gap-1 cursor-pointer">
+                            Platz anfragen <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TARGET AUDIENCE: Für wen ist das geeignet? -->
+    <section class="py-16 bg-white border-y border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700">Offen für alle Generationen</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-zinc-900 mt-2">
+                        Für wen ist das geeignet?
+                    </h2>
+                </div>
+                <p class="text-zinc-600 max-w-md text-sm sm:text-base">
+                    Für Menschen, die ihre Beweglichkeit und Belastbarkeit im Alltag verbessern möchten – unabhängig vom Alter oder Fitnesslevel.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tile 1 -->
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 hover:bg-burgundy-50/40 hover:border-burgundy-200 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white shadow-2xs text-burgundy-700 flex items-center justify-center mb-4 border border-cream-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-zinc-900 text-base mb-2">Nach Reha & Klinik</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Ideale Weiterführung nach einem Krankenhausaufenthalt, einer Reha-Maßnahme oder Operationen.
+                    </p>
+                </div>
+
+                <!-- Tile 2 -->
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 hover:bg-burgundy-50/40 hover:border-burgundy-200 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white shadow-2xs text-burgundy-700 flex items-center justify-center mb-4 border border-cream-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-zinc-900 text-base mb-2">Chronische Beschwerden</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Für Menschen mit Rücken-, Gelenk- oder Muskelerkrankungen, Arthrose oder Rheuma.
+                    </p>
+                </div>
+
+                <!-- Tile 3 -->
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 hover:bg-burgundy-50/40 hover:border-burgundy-200 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white shadow-2xs text-burgundy-700 flex items-center justify-center mb-4 border border-cream-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-zinc-900 text-base mb-2">Prävention & Stabilität</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Zur Vorbeugung erneuter Verletzungen und zur nachhaltigen Steigerung der Alltagsmobilität.
+                    </p>
+                </div>
+
+                <!-- Tile 4 -->
+                <div class="bg-cream-50 rounded-2xl p-6 border border-cream-200 hover:bg-burgundy-50/40 hover:border-burgundy-200 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-white shadow-2xs text-burgundy-700 flex items-center justify-center mb-4 border border-cream-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-semibold text-zinc-900 text-base mb-2">Jedes Fitnesslevel</h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed">
+                        Keine Vorkenntnisse nötig: Alle Übungen werden individuell an Ihre Tagesform angepasst.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. STEP-BY-STEP PROCESS: Wie bekomme ich eine Verordnung? -->
+    <section id="verordnung" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700">Einfach & unkompliziert</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-zinc-900 mt-2 mb-4">
+                    In 3 Schritten zu Ihrem Training
+                </h2>
+                <p class="text-zinc-600 text-base">
+                    Die Kosten werden in der Regel vollständig von Ihrer gesetzlichen Krankenkasse übernommen. So starten Sie bei uns:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Connector Line on Desktop -->
+                <div class="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-burgundy-200/70 -z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-card border border-cream-200 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-burgundy-700 text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-cream-100">
+                        1
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-zinc-900 mb-3">
+                        Ärztliche Verordnung holen
+                    </h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        Lassen Sie sich eine Verordnung (Muster 56) für Rehasport oder Funktionstraining ausstellen – ganz einfach bei Ihrem:
+                    </p>
+                    <ul class="text-xs font-medium text-burgundy-800 bg-burgundy-50 rounded-xl p-3 space-y-1.5 text-left">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy-700"></span> Hausarzt</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy-700"></span> Orthopäden</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy-700"></span> Neurologen oder behandelnden Facharzt</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-card border border-cream-200 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-burgundy-700 text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-cream-100">
+                        2
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-zinc-900 mb-3">
+                        Genehmigung der Kasse
+                    </h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-4">
+                        Reichen Sie die ausgefüllte Verordnung bei Ihrer Krankenkasse zur Kostenübernahme ein.
+                    </p>
+                    <div class="bg-emerald-50 border border-emerald-200/80 rounded-xl p-3.5 text-left">
+                        <p class="text-xs font-semibold text-emerald-900 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>                            Kostenübernahme gesichert
+                        </p>
+                        <p class="text-xs text-emerald-800 mt-1">
+                            In der Regel übernimmt die gesetzliche Krankenkasse 100 % der Trainingskosten.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 bg-white rounded-3xl p-8 shadow-card border border-cream-200 text-center">
+                    <div class="w-14 h-14 rounded-2xl bg-burgundy-700 text-white font-serif text-2xl font-bold flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-cream-100">
+                        3
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold text-zinc-900 mb-3">
+                        Start bei Papillon
+                    </h3>
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-5">
+                        Nach der Genehmigung durch Ihre Krankenkasse vereinbaren wir gemeinsam Ihren Wunschtermin – und Sie starten direkt in Ihrer Gruppe!
+                    </p>
+                    <button onclick="openBookingModal('Ersttermin mit genehmigter Verordnung')" class="w-full py-2.5 px-4 rounded-xl bg-burgundy-50 hover:bg-burgundy-700 text-burgundy-700 hover:text-white font-semibold text-xs transition-colors border border-burgundy-200 cursor-pointer">
+                        Jetzt Einstiegstermin anfragen →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE COURSE SCHEDULE: Kurszeiten -->
+    <section id="kurszeiten" class="py-16 lg:py-24 bg-white border-t border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-burgundy-700">Wochenübersicht</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-zinc-900 mt-2">
+                        Unsere Kurszeiten
+                    </h2>
+                    <p class="text-zinc-600 text-sm sm:text-base mt-2">
+                        Wählen Sie Ihren passenden Termin und fragen Sie direkt einen freien Platz an.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="inline-flex p-1.5 rounded-2xl bg-cream-100 border border-cream-200 self-start">
+                    <button onclick="filterCourses('all')" id="filter-all" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-burgundy-700 text-white shadow-2xs transition-all cursor-pointer">
+                        Alle Kurse
+                    </button>
+                    <button onclick="filterCourses('rehasport')" id="filter-rehasport" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-all cursor-pointer">
+                        Rehasport
+                    </button>
+                    <button onclick="filterCourses('funktionstraining')" id="filter-funktionstraining" class="course-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-all cursor-pointer">
+                        Funktionstraining
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course List Cards -->
+            <div id="courseList" class="space-y-4">
+                <!-- Monday 17:00 -->
+                <div data-category="rehasport" class="course-item bg-cream-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-cream-200 hover:border-burgundy-200 hover:shadow-card transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+                        <div class="bg-white border border-cream-200 rounded-2xl px-4 py-3 text-center min-w-[105px] shadow-2xs">
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-burgundy-700">Montag</span>
+                            <span class="block text-lg font-bold text-zinc-900 mt-0.5">17:00 Uhr</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-burgundy-100 text-burgundy-800">Rehasport</span>
+                                <span class="text-xs text-emerald-700 font-medium flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Plätze verfügbar
+                                </span>
+                            </div>
+                            <h3 class="font-semibold text-zinc-900 text-base sm:text-lg">Rehasport – Abendgruppe</h3>
+                            <p class="text-xs sm:text-sm text-zinc-500">Ganzkörper-Mobilisation, Ausdauer & Kräftigung (45 Min.)</p>
+                        </div>
+                    </div>
+                    <button onclick="openBookingModal('Montag, 17:00 Uhr – Rehasport')" class="sm:self-center inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-medium transition-colors shrink-0 cursor-pointer">
+                        Platz reservieren
+                    </button>
+                </div>
+
+                <!-- Wednesday 16:00 -->
+                <div data-category="funktionstraining" class="course-item bg-cream-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-cream-200 hover:border-burgundy-200 hover:shadow-card transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+                        <div class="bg-white border border-cream-200 rounded-2xl px-4 py-3 text-center min-w-[105px] shadow-2xs">
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-burgundy-700">Mittwoch</span>
+                            <span class="block text-lg font-bold text-zinc-900 mt-0.5">16:00 Uhr</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900">Funktionstraining</span>
+                                <span class="text-xs text-emerald-700 font-medium flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Plätze verfügbar
+                                </span>
+                            </div>
+                            <h3 class="font-semibold text-zinc-900 text-base sm:text-lg">Funktionstraining – Gelenke & Rücken</h3>
+                            <p class="text-xs sm:text-sm text-zinc-500">Gezielte Gymnastik & Stabilisation der Wirbelsäule</p>
+                        </div>
+                    </div>
+                    <button onclick="openBookingModal('Mittwoch, 16:00 Uhr – Funktionstraining')" class="sm:self-center inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-medium transition-colors shrink-0 cursor-pointer">
+                        Platz reservieren
+                    </button>
+                </div>
+
+                <!-- Friday 09:30 -->
+                <div data-category="rehasport" class="course-item bg-cream-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-cream-200 hover:border-burgundy-200 hover:shadow-card transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+                        <div class="bg-white border border-cream-200 rounded-2xl px-4 py-3 text-center min-w-[105px] shadow-2xs">
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-burgundy-700">Freitag</span>
+                            <span class="block text-lg font-bold text-zinc-900 mt-0.5">09:30 Uhr</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-burgundy-100 text-burgundy-800">Rehasport</span>
+                                <span class="text-xs text-emerald-700 font-medium flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Plätze verfügbar
+                                </span>
+                            </div>
+                            <h3 class="font-semibold text-zinc-900 text-base sm:text-lg">Rehasport – Vormittagsgruppe I</h3>
+                            <p class="text-xs sm:text-sm text-zinc-500">Aktiver Start in den Tag mit Koordination & Bewegung</p>
+                        </div>
+                    </div>
+                    <button onclick="openBookingModal('Freitag, 09:30 Uhr – Rehasport')" class="sm:self-center inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-medium transition-colors shrink-0 cursor-pointer">
+                        Platz reservieren
+                    </button>
+                </div>
+
+                <!-- Friday 11:00 -->
+                <div data-category="funktionstraining" class="course-item bg-cream-50 hover:bg-white rounded-2xl p-5 sm:p-6 border border-cream-200 hover:border-burgundy-200 hover:shadow-card transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+                        <div class="bg-white border border-cream-200 rounded-2xl px-4 py-3 text-center min-w-[105px] shadow-2xs">
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-burgundy-700">Freitag</span>
+                            <span class="block text-lg font-bold text-zinc-900 mt-0.5">11:00 Uhr</span>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-900">Funktionstraining</span>
+                                <span class="text-xs text-emerald-700 font-medium flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Plätze verfügbar
+                                </span>
+                            </div>
+                            <h3 class="font-semibold text-zinc-900 text-base sm:text-lg">Funktionstraining – Vormittagsgruppe II</h3>
+                            <p class="text-xs sm:text-sm text-zinc-500">Sanfte Mobilisation & Muskelaufbau</p>
+                        </div>
+                    </div>
+                    <button onclick="openBookingModal('Freitag, 11:00 Uhr – Funktionstraining')" class="sm:self-center inline-flex justify-center items-center gap-2 px-5 py-2.5 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white text-sm font-medium transition-colors shrink-0 cursor-pointer">
+                        Platz reservieren
+                    </button>
+                </div>
+            </div>
+
+            <!-- Additional Courses Notice -->
+            <div class="mt-6 bg-burgundy-50/70 border border-burgundy-200/70 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-10 h-10 rounded-xl bg-burgundy-700 text-white flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-zinc-900">Weitere Kurse abhängig von der Kursleiterin möglich</p>
+                        <p class="text-xs text-zinc-600">Kein passender Termin dabei? Fragen Sie uns nach zusätzlichen Kurszeiten.</p>
+                    </div>
+                </div>
+                <button onclick="openBookingModal('Anfrage nach alternativer Kurszeit')" class="px-4 py-2 rounded-xl bg-white hover:bg-burgundy-700 text-burgundy-700 hover:text-white text-xs font-semibold border border-burgundy-200 transition-colors whitespace-nowrap cursor-pointer">
+                    Wunschzeit anfragen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. MODERN 3-COLUMN FOOTER -->
+    <footer id="kontakt" class="bg-burgundy-900 text-burgundy-100 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-burgundy-800">
+
+                <!-- Column 1: Praxis Papillon & Contact -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-burgundy-800 border border-burgundy-700 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 36 36" fill="none">
+                                <path d="M18 17.5C16.2 11.2 9.5 6.5 5.5 8.8C2.2 10.7 3.8 17.2 9.2 19.3C5.8 20.8 5.2 25.8 8.5 27.6C11.8 29.4 16.5 25.5 18 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M18 17.5C19.8 11.2 26.5 6.5 30.5 8.8C33.8 10.7 32.2 17.2 26.8 19.3C30.2 20.8 30.8 25.8 27.5 27.6C24.2 29.4 19.5 25.5 18 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M18 11V26" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl font-semibold text-white block leading-none">Papillon</span>
+                            <span class="text-[11px] uppercase tracking-wider text-burgundy-300">Praxis für Ergo- & Physiotherapie</span>
+                        </div>
+                    </div>
+
+                    <address class="not-italic text-sm text-burgundy-200 space-y-2 pt-2">
+                        <p class="flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Reitzenhainer Straße 92<br>04289 Leipzig-Stötteritz</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            <a href="tel:034186095570" class="hover:text-white transition-colors">0341 – 860 955 70</a>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <svg class="w-4 h-4 text-gold-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Termine nach Vereinbarung</span>
+                        </p>
+                    </address>
+
+                    <div class="pt-1 text-xs text-burgundy-300">
+                        Zahlungsmöglichkeiten: Barzahlung & EC-Zahlung
+                    </div>
+                </div>
+
+                <!-- Column 2: Leistungen & Schnelllinks -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-white mb-4">Leistungen & Bereiche</h4>
+                    <ul class="space-y-2.5 text-sm text-burgundy-200">
+                        <li><a href="#hero" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-gold-400">›</span> Rehasport & Funktionstraining</a></li>
+                        <li><a href="#unterschiede" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-gold-400">›</span> Ergotherapie</a></li>
+                        <li><a href="#unterschiede" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-gold-400">›</span> Physiotherapie</a></li>
+                        <li><a href="#verordnung" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-gold-400">›</span> Präventionskurse</a></li>
+                        <li><a href="#kurszeiten" class="hover:text-white transition-colors flex items-center gap-2"><span class="text-gold-400">›</span> Aktuelle Kurszeiten</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Partner, ESF Förderung & Social Media -->
+                <div class="space-y-5">
+                    <h4 class="font-serif text-lg font-semibold text-white">Partner & Förderung</h4>
+
+                    <!-- Clean ESF Badge Card -->
+                    <div class="bg-white/95 text-zinc-800 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-blue-900 text-white flex flex-col items-center justify-center shrink-0 font-bold text-xs leading-tight">
+                            <span>ESF</span>
+                            <span class="text-[9px] font-normal text-amber-300">★★★</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-zinc-900">Europäischer Sozialfonds</p>
+                            <p class="text-[11px] text-zinc-600 leading-snug mt-0.5">
+                                Gefördertes Projekt für Deutschland – Europäische Union.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Link -->
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-burgundy-300 font-semibold mb-2">Folgen Sie uns</p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-burgundy-800 hover:bg-burgundy-700 text-white text-sm font-medium border border-burgundy-700 transition-colors">
+                            <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>                            Papillon auf Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Row -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-burgundy-300">
+                <p>© 2026 Papillon – Praxis für Ergo- & Physiotherapie Leipzig. Alle Rechte vorbehalten.</p>
+                <div class="flex items-center space-x-6">
+                    <a href="#kontakt" class="hover:text-white transition-colors">Impressum</a>
+                    <a href="#kontakt" class="hover:text-white transition-colors">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. INTERACTIVE BOOKING / APPOINTMENT MODAL -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-cream-200 relative transform transition-all">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" aria-label="Schließen" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-cream-100 hover:bg-cream-200 text-zinc-600 flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Modal Form State -->
+            <div id="bookingFormContainer">
+                <div class="flex items-center gap-2.5 text-burgundy-700 text-xs font-semibold uppercase tracking-wider mb-1">
+                    <span class="w-2 h-2 rounded-full bg-burgundy-700"></span> Unverbindliche Anfrage
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-zinc-900 mb-2">
+                    Kursplatz & Termin anfragen
+                </h3>
+                <p class="text-sm text-zinc-600 mb-6">
+                    Hinterlassen Sie uns Ihre Kontaktdaten – wir melden uns zeitnah telefonisch oder per E-Mail zur Terminbestätigung.
+                </p>
+
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                    <div>
+                        <label for="selectedCourse" class="block text-xs font-semibold text-zinc-700 mb-1.5">Gewünschter Kurs / Anliegen</label>
+                        <input type="text" id="selectedCourse" name="selectedCourse" required class="w-full px-4 py-2.5 rounded-xl bg-burgundy-50/60 border border-burgundy-200 text-sm font-medium text-burgundy-900 focus:outline-none focus:ring-2 focus:ring-burgundy-700">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="userName" class="block text-xs font-semibold text-zinc-700 mb-1.5">Vor- und Nachname *</label>
+                            <input type="text" id="userName" required placeholder="Max Mustermann" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-700">
+                        </div>
+                        <div>
+                            <label for="userPhone" class="block text-xs font-semibold text-zinc-700 mb-1.5">Telefonnummer *</label>
+                            <input type="tel" id="userPhone" required placeholder="0341 / ..." class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-700">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="prescriptionStatus" class="block text-xs font-semibold text-zinc-700 mb-1.5">Status Ihrer Verordnung</label>
+                        <select id="prescriptionStatus" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-700">
+                            <option value="genehmigt">Verordnung liegt bereits genehmigt vor</option>
+                            <option value="arzt">Verordnung vom Arzt vorhanden (noch ohne Kassenstempel)</option>
+                            <option value="beratung">Ich habe noch keine Verordnung / möchte Beratung</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="userNotes" class="block text-xs font-semibold text-zinc-700 mb-1.5">Nachricht (optional)</label>
+                        <textarea id="userNotes" rows="2" placeholder="Wann erreichen wir Sie am besten?" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-burgundy-700"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-burgundy-700 hover:bg-burgundy-800 text-white font-semibold text-sm shadow-soft transition-all cursor-pointer">
+                        Anfrage verbindlich absenden
+                    </button>
+                </form>
+            </div>
+
+            <!-- Modal Success Confirmation State -->
+            <div id="bookingSuccessContainer" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-zinc-900">Vielen Dank für Ihre Anfrage!</h3>
+                <p class="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto">
+                    Wir haben Ihre Anfrage für <strong id="confirmedCourseName" class="text-burgundy-700"></strong> erhalten und melden uns in Kürze persönlich bei Ihnen.
+                </p>
+                <div class="pt-3">
+                    <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-xl bg-burgundy-700 text-white text-sm font-medium hover:bg-burgundy-800 transition-colors cursor-pointer">
+                        Zurück zur Übersicht
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Course Schedule Filter
+        function filterCourses(category) {
+            const items = document.querySelectorAll('.course-item');
+            const buttons = document.querySelectorAll('.course-filter-btn');
+
+            // Update active button styling
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-burgundy-700', 'text-white', 'shadow-2xs', 'font-semibold');
+                btn.classList.add('text-zinc-600', 'font-medium');
+            });
+
+            const activeBtn = document.getElementById(`filter-${category}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-burgundy-700', 'text-white', 'shadow-2xs', 'font-semibold');
+                activeBtn.classList.remove('text-zinc-600', 'font-medium');
+            }
+
+            // Show/Hide course cards
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Booking Modal Controls
+        const bookingModal = document.getElementById('bookingModal');
+        const bookingFormContainer = document.getElementById('bookingFormContainer');
+        const bookingSuccessContainer = document.getElementById('bookingSuccessContainer');
+        const selectedCourseInput = document.getElementById('selectedCourse');
+
+        function openBookingModal(courseTitle) {
+            selectedCourseInput.value = courseTitle || 'Rehasport / Funktionstraining';
+            bookingFormContainer.classList.remove('hidden');
+            bookingSuccessContainer.classList.add('hidden');
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        bookingModal.addEventListener('click', (e) => {
+            if (e.target === bookingModal) {
+                closeBookingModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) {
+                closeBookingModal();
+            }
+        });
+
+        // Handle Form Submission
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const chosenCourse = selectedCourseInput.value;
+            document.getElementById('confirmedCourseName').textContent = chosenCourse;
+            bookingFormContainer.classList.add('hidden');
+            bookingSuccessContainer.classList.remove('hidden');
+            document.getElementById('bookingForm').reset();
+        }
+    </script>
+</body>
+
+</html>
